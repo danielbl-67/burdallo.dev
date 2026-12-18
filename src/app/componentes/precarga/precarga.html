@@ -1,0 +1,135 @@
+<section
+  #stageRef
+  class="loader-stage"
+  role="region"
+  aria-label="Animación de carga del logotipo de burdallo.dev"
+>
+  <svg
+    #svgRef
+    class="loader-svg"
+    viewBox="0 0 112 32"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-label="made by burdallo.dev"
+  >
+    <defs>
+      <clipPath [attr.id]="instanceId + '-clip'">
+        <rect x="0" y="1" width="30" height="30" rx="6" />
+      </clipPath>
+
+      <!-- Degradado GTA 6 para el texto "burdallo.dev" -->
+      <linearGradient id="gta-text-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#00e5ff" />
+        <stop offset="50%" stop-color="#ff2e93" />
+        <stop offset="100%" stop-color="#ff9e44" />
+      </linearGradient>
+    </defs>
+
+    <g #logoGroupRef class="logo-master">
+      <!-- CAPA 1: CONTORNOS (DRAW) -->
+      <g #outlineGroupRef class="outline-layer">
+        <!-- Trazo estilizado de la "B" geométrica (escala y retardos 0-360ms) -->
+        <g
+          class="ribbon-outlines"
+          stroke="#f5edde"
+          stroke-width="0.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+        >
+          <!-- Trazo superior horizontal -->
+          <path class="draw-path" data-delay="0" d="M4.5 6.5 H19.5 C23.5 6.5 25.5 9 25 12.2 C24.6 14.5 22.8 16 20 16.5" />
+          <!-- Trazo inferior -->
+          <path class="draw-path" data-delay="90" d="M20 16.5 C24.5 16.8 27 19.5 26 23 C25 26 21.5 27.5 17 27.5 H7" />
+          <!-- Diagonal central izquierda -->
+          <path class="draw-path" data-delay="180" d="M4.5 6.5 L9.5 11.5 H19" />
+          <!-- Cuña media -->
+          <path class="draw-path" data-delay="270" d="M12.5 14 H18.5 L9 26.5 H3.5 Z" />
+          <!-- Base diagonal -->
+          <path class="draw-path" data-delay="360" d="M13 21.5 H20 L14 27.5 H8.5 Z" />
+        </g>
+
+        <!-- Texto superior: "made by" (trazado stroke) -->
+        <text
+          x="36"
+          y="12.5"
+          class="draw-path wordmark-outline-top"
+          data-delay="160"
+          fill="none"
+          stroke="#f5edde"
+          stroke-width="0.18"
+        >
+          made by
+        </text>
+
+        <!-- Texto inferior: "burdallo.dev" (trazado stroke) -->
+        <text
+          x="36"
+          y="25.8"
+          class="draw-path wordmark-outline-bottom"
+          data-delay="240"
+          fill="none"
+          stroke="#f5edde"
+          stroke-width="0.22"
+        >
+          burdallo.dev
+        </text>
+      </g>
+
+      <!-- CAPA 2: RELLENO FINAL (FILL) -->
+      <g #filledGroupRef class="filled-layer">
+        <!-- Logo B holográfico real -->
+        @if (!imageFailed()) {
+          <image
+            #rasterImgRef
+            [attr.href]="logoSrc"
+            x="0"
+            y="1"
+            width="30"
+            height="30"
+            preserveAspectRatio="xMidYMid meet"
+            [attr.clip-path]="'url(#' + instanceId + '-clip)'"
+          />
+        }
+
+        <!-- Wordmark final relleno (#faf6f9) -->
+        <text x="36" y="12.5" class="wordmark-fill-top">made by</text>
+        <text x="36" y="25.8" class="wordmark-fill-bottom">burdallo.dev</text>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Controles discretos Pause/Play y Replay -->
+  <div class="loader-controls">
+    <button
+      type="button"
+      class="ctrl-btn"
+      (click)="togglePause()"
+      [disabled]="reducedMotion()"
+      [attr.aria-label]="isPaused() ? 'Reanudar animación' : 'Pausar animación'"
+    >
+      @if (isPaused()) {
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+        </svg>
+      }
+    </button>
+
+    <button
+      type="button"
+      class="ctrl-btn"
+      (click)="replay()"
+      [disabled]="reducedMotion()"
+      aria-label="Repetir animación"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+    </button>
+  </div>
+</section>

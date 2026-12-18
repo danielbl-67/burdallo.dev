@@ -1,0 +1,121 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.loader-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  background: var(--gta-gradient-bg,
+    linear-gradient(135deg, #0b0618 0%, #1d0c33 48%, #2b0f3f 100%));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.loader-stage::before {
+  content: '';
+  position: absolute;
+  width: clamp(260px, 45vw, 520px);
+  height: clamp(260px, 45vw, 520px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 46, 147, 0.28) 0%,
+    rgba(255, 158, 68, 0.12) 45%,
+    transparent 72%
+  );
+  filter: blur(42px);
+  pointer-events: none;
+}
+
+.loader-svg {
+  position: relative;
+  z-index: 1;
+  width: clamp(280px, 58vw, 620px);
+  max-width: 84vw;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 500px) {
+  .loader-svg {
+    width: 84vw;
+  }
+}
+
+.filled-layer {
+  opacity: 0;
+}
+
+.outline-layer {
+  opacity: 1;
+}
+
+.wordmark-outline-top,
+.wordmark-fill-top {
+  font-family: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.wordmark-outline-bottom,
+.wordmark-fill-bottom {
+  font-family: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.wordmark-fill-top {
+  fill: rgba(250, 246, 249, 0.9);
+}
+
+.wordmark-fill-bottom {
+  fill: url(#gta-text-grad);
+}
+
+.loader-controls {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 2;
+}
+
+.ctrl-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 46, 147, 0.35);
+  background: rgba(20, 10, 36, 0.65);
+  color: #faf6f9;
+  backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ctrl-btn:hover:not(:disabled) {
+  background: rgba(255, 46, 147, 0.22);
+  border-color: #ff9e44;
+  box-shadow: 0 0 14px rgba(255, 46, 147, 0.35);
+}
+
+.ctrl-btn:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 2px;
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

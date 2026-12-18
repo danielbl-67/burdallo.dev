@@ -1,77 +1,82 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
 .layout-app {
   min-height: 100vh;
-  width: 100%;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-app, #0c1222);
-  overflow-x: hidden;
 }
 
 .main-content {
   flex: 1;
   width: 100%;
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: clamp(1rem, 3vw, 2rem) clamp(0.85rem, 3vw, 1.75rem) 3.5rem;
-  box-sizing: border-box;
+  padding: 1.75rem 1.25rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
 }
 
 .app-footer {
-  width: 100%;
-  border-top: 1px solid var(--border-card, #223259);
-  background-color: #080c18;
-  padding: 2rem clamp(1rem, 4vw, 2rem);
-  box-sizing: border-box;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 46, 147, 0.22);
+  background: rgba(11, 6, 24, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1.5rem 1.25rem;
 }
 
 .footer-wrapper {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
   align-items: center;
   justify-content: space-between;
-}
-
-@media (min-width: 640px) {
-  .footer-wrapper {
-    flex-direction: row;
-  }
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .footer-copy {
   display: flex;
   flex-direction: column;
-  font-size: 0.85rem;
-  color: #94a3b8;
-  text-align: center;
-}
-
-@media (min-width: 640px) {
-  .footer-copy {
-    text-align: left;
-  }
+  gap: 0.2rem;
+  font-size: 0.9rem;
+  color: var(--gta-text);
 }
 
 .footer-subtext {
-  font-size: 0.75rem;
-  color: #64748b;
-  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--gta-text-muted);
 }
 
 .footer-links {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .footer-links a {
-  font-size: 0.85rem;
-  color: #94a3b8;
+  color: var(--gta-text-muted);
   text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
   transition: color 0.2s ease;
 }
 
 .footer-links a:hover {
-  color: #38bdf8;
+  color: var(--gta-cyan);
+}
+
+@media (max-width: 640px) {
+  .main-content {
+    padding: 1rem 0.9rem 2.5rem;
+    gap: 1.5rem;
+  }
+
+  .footer-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
 }

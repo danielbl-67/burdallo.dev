@@ -1,62 +1,112 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
-
 :root {
-  --bg-body: #0f172a;
-  --bg-card: rgba(15, 23, 42, 0.65);
-  --bg-card-hover: rgba(20, 30, 55, 0.75);
-  --bg-surface: rgba(30, 41, 59, 0.6);
-  --border-card: rgba(255, 255, 255, 0.08);
-  --border-card-hover: rgba(56, 189, 248, 0.3);
-  
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
-  
-  --brand-blue: #38bdf8;
-  --brand-cyan: #06b6d4;
-  --brand-emerald: #10b981;
-  --brand-amber: #f59e0b;
+  --gta-bg-deep: #0b0618;
+  --gta-bg-mid: #1d0c33;
+  --gta-pink: #ff2e93;
+  --gta-coral: #ff6b6b;
+  --gta-orange: #ff9e44;
+  --gta-cyan: #00e5ff;
+  --gta-text: #faf6f9;
+  --gta-text-muted: rgba(250, 246, 249, 0.78);
+
+  --gta-gradient-bg: radial-gradient(
+      circle at 15% 20%,
+      rgba(255, 46, 147, 0.22) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(0, 229, 255, 0.16) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 50% 110%,
+      rgba(255, 158, 68, 0.22) 0%,
+      transparent 50%
+    ),
+    linear-gradient(135deg, #0b0618 0%, #1d0c33 48%, #2b0f3f 100%);
+
+  --gta-gradient-text: linear-gradient(
+    90deg,
+    #00e5ff 0%,
+    #ff2e93 52%,
+    #ff9e44 100%
+  );
+
+  --gta-glass-bg: rgba(20, 10, 36, 0.62);
+  --gta-glass-border: rgba(255, 46, 147, 0.28);
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html, body {
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
   margin: 0;
   padding: 0;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-body);
-  color: var(--text-main);
-  line-height: 1.6;
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
+  min-height: 100%;
+  background: var(--gta-gradient-bg);
+  background-attachment: fixed;
+  color: var(--gta-text);
+  font-family: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
 }
 
-/* Tarjeta estándar estilo burdallodev con backdrop-filter */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0618;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff2e93 0%, #ff9e44 100%);
+  border-radius: 999px;
+}
+
+/* Estilo común para las tarjetas principales de tus secciones */
 .card-layout {
   width: 100%;
-  box-sizing: border-box;
-  background-color: var(--bg-card, #151f38);
-  border: 1px solid var(--border-card, #223259);
-  border-radius: clamp(12px, 2vw, 16px);
-  padding: clamp(1.2rem, 3.5vw, 2.25rem);
-  margin-bottom: clamp(1.25rem, 3vw, 2rem);
-  box-shadow: 0 10px 25px -5px rgba(4, 7, 15, 0.5);
-  transition: border-color 0.2s ease;
+  background: var(--gta-glass-bg);
+  border: 1px solid var(--gta-glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 24px;
+  padding: 2.25rem;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card-layout:hover {
-  border-color: var(--border-card-hover);
+  border-color: rgba(255, 158, 68, 0.45);
+  box-shadow: 0 18px 46px rgba(255, 46, 147, 0.16),
+    0 0 28px rgba(0, 229, 255, 0.1);
 }
 
-/* Animación de entrada suave */
 .animate-fade-in {
-  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeInUp 0.5s ease both;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .card-layout {
+    padding: 1.5rem 1.2rem;
+    border-radius: 18px;
+  }
 }

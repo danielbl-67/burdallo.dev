@@ -1,3 +1,10 @@
+@if (showIntro()) {
+  <app-logo-loader
+    [loop]="false"
+    logoSrc="/logo.png"
+    (completed)="onIntroFinished()"
+  />
+} @else {
 <div class="layout-app">
   <app-barranavegacion></app-barranavegacion>
 
@@ -19,3 +26,4 @@
     </div>
   </footer>
 </div>
+}

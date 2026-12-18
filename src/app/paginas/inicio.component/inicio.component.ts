@@ -43,16 +43,6 @@ export class InicioComponent {
       enlaceDemo: 'https://fitmoment.vercel.app/',
       enlaceRepositorio: 'https://github.com/danielbl-67/fitmoment'
     },
-     {
-      title: 'Ainoamoreno_nt',
-      subtitle: 'Landing page oficial de nutricion',
-      description: 'Landing y catálogo transaccional con sistema de solicitud de citas directas a WhatsApp.',
-      anio: 2026,
-      estado: 'produccion',
-      technologies: ['Angular', 'TypeScript', 'CSS', 'WhatsApp API'],
-      enlaceDemo: 'https://ainoamorent.vercel.app/',
-      enlaceRepositorio: 'https://github.com/danielbl-67/ainoamore_nt'
-    },
     {
       title: 'Peluqueria Ejemplo',
       subtitle: 'Pagina web de una peluqueria',
